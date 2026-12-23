@@ -1,0 +1,40 @@
+# 비밀값: 공개되면 다른 사람이 DB와 AWS를 쓸 수 있다
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials.json
+
+# 개인 설정과 학습 노트
+CLAUDE.local.md
+.claude/settings.local.json
+notes/
+
+# 설치하거나 실행하면 다시 생기는 것
+node_modules/
+.next/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+next-env.d.ts
+api/src/generated/
+
+# 로그와 DB 백업: 이메일 같은 개인정보가 들어갈 수 있다
+*.log
+logs/
+backups/
+*.dump
+*.sql.gz
+
+# 운영체제와 편집기
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
