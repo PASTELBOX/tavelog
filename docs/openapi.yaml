@@ -84,7 +84,7 @@ paths:
                 $ref: '#/components/schemas/MeResponse'
               example:
                 data:
-                  id: usr_minji01
+                  id: 01a2b3c4-1a00-7c3e-8a51-4f2d9e6b7a01
                   email: minji@example.com
                   nickname: 민지
                   role: CUSTOMER
@@ -119,7 +119,7 @@ paths:
                 $ref: '#/components/schemas/MeResponse'
               example:
                 data:
-                  id: usr_minji01
+                  id: 01a2b3c4-1a00-7c3e-8a51-4f2d9e6b7a01
                   email: minji@example.com
                   nickname: 민지
                   role: CUSTOMER
@@ -146,7 +146,7 @@ paths:
                 $ref: '#/components/schemas/UserProfileResponse'
               example:
                 data:
-                  id: usr_junho02
+                  id: 01a2a8f0-5b00-7d1f-9b62-3e1c8d5a6b02
                   nickname: 준호
                   createdAt: '2026-12-01T10:30:00+09:00'
                 error: null
@@ -181,7 +181,7 @@ paths:
                 $ref: '#/components/schemas/MeResponse'
               example:
                 data:
-                  id: usr_minji01
+                  id: 01a2b3c4-1a00-7c3e-8a51-4f2d9e6b7a01
                   email: minji@example.com
                   nickname: 민지
                   role: CUSTOMER
@@ -223,7 +223,7 @@ paths:
                 $ref: '#/components/schemas/MeResponse'
               example:
                 data:
-                  id: usr_minji01
+                  id: 01a2b3c4-1a00-7c3e-8a51-4f2d9e6b7a01
                   email: minji@example.com
                   nickname: 민지
                   role: CUSTOMER
@@ -285,7 +285,7 @@ paths:
                 $ref: '#/components/schemas/RestaurantResponse'
               example:
                 data:
-                  id: 3f2b8c1e-6a4d-4e0b-9c57-1d2e3f4a5b6c
+                  id: 01a2b3c4-2b00-7e0b-9c57-1d2e3f4a5b6c
                   name: 스시 하루
                   category: OMAKASE
                   region: SEOUL
@@ -374,13 +374,13 @@ paths:
                   value:
                     data:
                       items:
-                        - id: 3f2b8c1e-6a4d-4e0b-9c57-1d2e3f4a5b6c
+                        - id: 01a2b3c4-2b00-7e0b-9c57-1d2e3f4a5b6c
                           name: 스시 하루
                           category: OMAKASE
                           region: SEOUL
                           address: 서울특별시 강남구 예시로 12
                           createdAt: '2026-12-08T19:00:00+09:00'
-                        - id: 8a1d5e70-2c3b-4f69-8b12-7e6f5d4c3b2a
+                        - id: 01a2ae10-3c00-7f69-8b12-7e6f5d4c3b2a
                           name: 바다 스시
                           category: OMAKASE
                           region: BUSAN
@@ -419,7 +419,7 @@ paths:
                 $ref: '#/components/schemas/RestaurantResponse'
               example:
                 data:
-                  id: 3f2b8c1e-6a4d-4e0b-9c57-1d2e3f4a5b6c
+                  id: 01a2b3c4-2b00-7e0b-9c57-1d2e3f4a5b6c
                   name: 스시 하루
                   category: OMAKASE
                   region: SEOUL
@@ -448,7 +448,7 @@ paths:
               example:
                 data:
                   items:
-                    - id: 3f2b8c1e-6a4d-4e0b-9c57-1d2e3f4a5b6c
+                    - id: 01a2b3c4-2b00-7e0b-9c57-1d2e3f4a5b6c
                       name: 스시 하루
                       category: OMAKASE
                       region: SEOUL
@@ -489,7 +489,7 @@ paths:
                 $ref: '#/components/schemas/TimeSlotResponse'
               example:
                 data:
-                  id: b7c1f0a2-5d3e-4c86-a1f4-9e8d7c6b5a40
+                  id: 01a2b3c4-4d00-7c86-a1f4-9e8d7c6b5a40
                   startAt: '2026-12-20T19:00:00+09:00'
                   capacity: 8
                   remainingCount: 8
@@ -538,12 +538,12 @@ paths:
                   value:
                     data:
                       items:
-                        - id: a4e2d9c8-1b7f-4a53-8e60-2f3d4c5b6a71
+                        - id: 01a2b3c4-3d00-7a53-8e60-2f3d4c5b6a71
                           startAt: '2026-12-20T17:00:00+09:00'
                           capacity: 8
                           remainingCount: 0
                           cancelDeadline: '2026-12-17T23:59:59+09:00'
-                        - id: b7c1f0a2-5d3e-4c86-a1f4-9e8d7c6b5a40
+                        - id: 01a2b3c4-4d00-7c86-a1f4-9e8d7c6b5a40
                           startAt: '2026-12-20T19:00:00+09:00'
                           capacity: 8
                           remainingCount: 4
@@ -581,9 +581,9 @@ paths:
               example:
                 data:
                   items:
-                    - id: c9d8e7f6-3a2b-4c1d-9e0f-5a6b7c8d9e01
+                    - id: 01a2b3d0-5e00-7c1d-9e0f-5a6b7c8d9e01
                       customer:
-                        id: usr_minji01
+                        id: 01a2b3c4-1a00-7c3e-8a51-4f2d9e6b7a01
                         nickname: 민지
                       startAt: '2026-12-20T19:00:00+09:00'
                       partySize: 4
@@ -615,7 +615,7 @@ paths:
             schema:
               $ref: '#/components/schemas/CreateReservationRequest'
             example:
-              timeSlotId: b7c1f0a2-5d3e-4c86-a1f4-9e8d7c6b5a40
+              timeSlotId: 01a2b3c4-4d00-7c86-a1f4-9e8d7c6b5a40
               partySize: 4
       responses:
         '201':
@@ -626,9 +626,9 @@ paths:
                 $ref: '#/components/schemas/ReservationResponse'
               example:
                 data:
-                  id: c9d8e7f6-3a2b-4c1d-9e0f-5a6b7c8d9e01
+                  id: 01a2b3d0-5e00-7c1d-9e0f-5a6b7c8d9e01
                   restaurant:
-                    id: 3f2b8c1e-6a4d-4e0b-9c57-1d2e3f4a5b6c
+                    id: 01a2b3c4-2b00-7e0b-9c57-1d2e3f4a5b6c
                     name: 스시 하루
                   startAt: '2026-12-20T19:00:00+09:00'
                   partySize: 4
@@ -709,9 +709,9 @@ paths:
                 $ref: '#/components/schemas/ReservationResponse'
               example:
                 data:
-                  id: c9d8e7f6-3a2b-4c1d-9e0f-5a6b7c8d9e01
+                  id: 01a2b3d0-5e00-7c1d-9e0f-5a6b7c8d9e01
                   restaurant:
-                    id: 3f2b8c1e-6a4d-4e0b-9c57-1d2e3f4a5b6c
+                    id: 01a2b3c4-2b00-7e0b-9c57-1d2e3f4a5b6c
                     name: 스시 하루
                   startAt: '2026-12-20T19:00:00+09:00'
                   partySize: 4
@@ -777,9 +777,9 @@ paths:
               example:
                 data:
                   items:
-                    - id: c9d8e7f6-3a2b-4c1d-9e0f-5a6b7c8d9e01
+                    - id: 01a2b3d0-5e00-7c1d-9e0f-5a6b7c8d9e01
                       restaurant:
-                        id: 3f2b8c1e-6a4d-4e0b-9c57-1d2e3f4a5b6c
+                        id: 01a2b3c4-2b00-7e0b-9c57-1d2e3f4a5b6c
                         name: 스시 하루
                       startAt: '2026-12-20T19:00:00+09:00'
                       partySize: 4
@@ -820,10 +820,10 @@ components:
       name: userId
       in: path
       required: true
-      description: 회원 ID
+      description: 회원 ID (UUID). 형식이 잘못된 ID도 404로 응답합니다.
       schema:
         type: string
-      example: usr_junho02
+      example: 01a2a8f0-5b00-7d1f-9b62-3e1c8d5a6b02
     RestaurantId:
       name: restaurantId
       in: path
@@ -831,7 +831,7 @@ components:
       description: 맛집 ID (UUID). 형식이 잘못된 ID도 404로 응답합니다.
       schema:
         type: string
-      example: 3f2b8c1e-6a4d-4e0b-9c57-1d2e3f4a5b6c
+      example: 01a2b3c4-2b00-7e0b-9c57-1d2e3f4a5b6c
 
     ReservationId:
       name: reservationId
@@ -840,7 +840,7 @@ components:
       description: 예약 ID (UUID). 형식이 잘못된 ID도 404로 응답합니다.
       schema:
         type: string
-      example: c9d8e7f6-3a2b-4c1d-9e0f-5a6b7c8d9e01
+      example: 01a2b3d0-5e00-7c1d-9e0f-5a6b7c8d9e01
     ReservationDate:
       name: date
       in: query
@@ -1006,6 +1006,7 @@ components:
           $ref: '#/components/schemas/UserRole'
         id:
           type: string
+          format: uuid
         email:
           type: string
           format: email
@@ -1022,6 +1023,7 @@ components:
       properties:
         id:
           type: string
+          format: uuid
         nickname:
           type: string
         createdAt:
@@ -1274,6 +1276,7 @@ components:
           properties:
             id:
               type: string
+              format: uuid
             nickname:
               type: string
         startAt:

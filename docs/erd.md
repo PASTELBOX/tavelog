@@ -23,13 +23,11 @@ erDiagram
 
 코드를 쓰기 전에 정하고 `docs/decisions/`에 이유를 남긴다.
 
-### ID를 어떤 형식으로 저장할까
+### ID를 어떤 형식으로 저장할까 → 정함
 
-MySQL에는 UUID 전용 타입이 없다. API에서는 글자(UUID)로 주고받는다.
+모든 테이블의 ID는 **UUID v7**로 만들고 DB에는 **`BINARY(16)`**으로 저장한다. API에서는 글자(UUID)로 주고받는다. 이유는 [0001](decisions/0001-id-format.md)에 남겼다.
 
-- 후보 A: `CHAR(36)`. 눈으로 읽기 쉽지만 자리를 많이 차지한다.
-- 후보 B: `BINARY(16)`. 작지만 읽고 쓸 때 변환이 필요하다.
-- 후보 C: 자동 증가 숫자. 가장 단순하지만 API 명세의 UUID를 바꿔야 하고 다음 번호를 짐작할 수 있다.
+- 검토한 후보: `CHAR(36)`, `BINARY(16)`, 자동 증가 숫자, 숫자 PK와 UUID 컬럼을 함께 두기 / UUID v4, v7
 
 ### 같은 손님의 중복 예약을 어떻게 막을까
 
@@ -50,7 +48,7 @@ MySQL에는 UUID 전용 타입이 없다. API에서는 글자(UUID)로 주고받
 
 | 컬럼 | 타입 | 설명 |
 |---|---|---|
-| `id` | 정할 것, PK | 회원 ID |
+| `id` | BINARY(16), PK | 회원 ID (UUID v7) |
 | `email` | VARCHAR(254), UNIQUE | 로그인 이메일 → 409 `EMAIL_ALREADY_EXISTS` |
 | `password_hash` | VARCHAR(255) | 비밀번호 해시. 원문은 저장하지 않는다 |
 | `nickname` | VARCHAR(20) | 중복 가능 |
@@ -63,8 +61,8 @@ MySQL에는 UUID 전용 타입이 없다. API에서는 글자(UUID)로 주고받
 
 | 컬럼 | 타입 | 설명 |
 |---|---|---|
-| `id` | 정할 것, PK | 토큰 ID |
-| `user_id` | FK → `users.id` | 회원. 회원을 지우면 함께 삭제 |
+| `id` | BINARY(16), PK | 토큰 ID (UUID v7) |
+| `user_id` | BINARY(16), FK → `users.id` | 회원. 회원을 지우면 함께 삭제 |
 | `token_hash` | CHAR(64), UNIQUE | 토큰의 SHA-256 해시. DB가 유출돼도 바로 쓸 수 없게 한다 |
 | `expires_at` | DATETIME(3) | 만료 시각 |
 | `revoked_at` | DATETIME(3), NULL 가능 | 폐기 시각. 연장하거나 로그아웃하면 채운다 |
@@ -74,8 +72,8 @@ MySQL에는 UUID 전용 타입이 없다. API에서는 글자(UUID)로 주고받
 
 | 컬럼 | 타입 | 설명 |
 |---|---|---|
-| `id` | 정할 것, PK | 맛집 ID |
-| `owner_id` | FK → `users.id` | 등록한 회원 |
+| `id` | BINARY(16), PK | 맛집 ID (UUID v7) |
+| `owner_id` | BINARY(16), FK → `users.id` | 등록한 회원 |
 | `name` | VARCHAR(50) | 이름 |
 | `category` | ENUM | `FINE_DINING`, `OMAKASE`, `LOCAL` |
 | `region` | VARCHAR(20) | 17개 시·도 코드 |
@@ -90,8 +88,8 @@ MySQL에는 UUID 전용 타입이 없다. API에서는 글자(UUID)로 주고받
 
 | 컬럼 | 타입 | 설명 |
 |---|---|---|
-| `id` | 정할 것, PK | 시간대 ID |
-| `restaurant_id` | FK → `restaurants.id` | 맛집 |
+| `id` | BINARY(16), PK | 시간대 ID (UUID v7) |
+| `restaurant_id` | BINARY(16), FK → `restaurants.id` | 맛집 |
 | `start_at` | DATETIME(3) | 시작 시각 |
 | `capacity` | INT | 총 인원 |
 | `reserved_count` | INT, 기본 0 | 예약된 인원 |
@@ -104,9 +102,9 @@ MySQL에는 UUID 전용 타입이 없다. API에서는 글자(UUID)로 주고받
 
 | 컬럼 | 타입 | 설명 |
 |---|---|---|
-| `id` | 정할 것, PK | 예약 ID |
-| `time_slot_id` | FK → `time_slots.id` | 시간대 |
-| `customer_id` | FK → `users.id` | 예약한 회원 |
+| `id` | BINARY(16), PK | 예약 ID (UUID v7) |
+| `time_slot_id` | BINARY(16), FK → `time_slots.id` | 시간대 |
+| `customer_id` | BINARY(16), FK → `users.id` | 예약한 회원 |
 | `party_size` | INT | 예약 인원. CHECK 1~20 |
 | `status` | ENUM | `CONFIRMED`, `CANCELLED` |
 | `created_at` | DATETIME(3) | 예약 시각 |

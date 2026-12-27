@@ -14,7 +14,9 @@
 
 ## 다음 할 일
 
-- [ ] ERD의 "내가 정할 것" 두 가지를 정하고 결정 기록으로 남기기
+- [x] ERD "내가 정할 것" 1: ID 형식 → UUID v7 + BINARY(16) (`docs/decisions/0001-id-format.md`, "선택과 이유"는 직접 채우기)
+- [ ] ERD "내가 정할 것" 2: 중복 예약 방지 방법을 정하고 결정 기록으로 남기기
+- [ ] openapi.yaml과 erd.md의 남은 어긋남 정리 (이메일 길이, region 타입, capacity CHECK)
 - [ ] `api/`에 NestJS, `web/`에 Next.js 기본 구조 만들기
 - [ ] 빈 화면을 AWS에 배포하기
 
