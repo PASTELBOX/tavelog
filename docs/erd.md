@@ -29,11 +29,9 @@ erDiagram
 
 - 검토한 후보: `CHAR(36)`, `BINARY(16)`, 자동 증가 숫자, 숫자 PK와 UUID 컬럼을 함께 두기 / UUID v4, v7
 
-### 같은 손님의 중복 예약을 어떻게 막을까
+### 같은 손님의 중복 예약을 어떻게 막을까 → 정함
 
-규칙은 "확정된 예약은 시간대마다 한 번, 취소한 뒤에는 다시 예약 가능"이다. PostgreSQL은 조건부 UNIQUE로 막을 수 있지만 MySQL에는 없다.
-
-단순한 UNIQUE `(time_slot_id, customer_id)`는 취소한 예약까지 막으므로 규칙에 맞지 않는다. 확인하고 저장하는 두 단계로만 막으면 동시 요청이 둘 다 통과할 수 있다.
+규칙은 "확정된 예약은 시간대마다 한 번, 취소한 뒤에는 다시 예약 가능"이다. DB가 `status`로 계산하는 `confirmed_flag`를 UNIQUE에 넣어 막는다. MySQL의 UNIQUE는 NULL이 있는 행을 중복으로 보지 않으므로, 취소한 예약은 검사에서 빠진다. 이유는 [0002](decisions/0002-duplicate-reservation.md)에 남겼다.
 
 ## 3. 공통 규칙
 
@@ -76,7 +74,7 @@ erDiagram
 | `owner_id` | BINARY(16), FK → `users.id` | 등록한 회원 |
 | `name` | VARCHAR(50) | 이름 |
 | `category` | ENUM | `FINE_DINING`, `OMAKASE`, `LOCAL` |
-| `region` | VARCHAR(20) | 17개 시·도 코드 |
+| `region` | ENUM | 17개 시·도 코드 (`SEOUL`, `BUSAN` 등). 전체 목록은 openapi.yaml의 `Region` |
 | `address` | VARCHAR(200) | 주소 |
 | `reservation_count` | INT, 기본 0 | 취소되지 않은 누적 예약 건수 (인기순) |
 | `created_at` | DATETIME(3) | 등록 시각 |
@@ -91,7 +89,7 @@ erDiagram
 | `id` | BINARY(16), PK | 시간대 ID (UUID v7) |
 | `restaurant_id` | BINARY(16), FK → `restaurants.id` | 맛집 |
 | `start_at` | DATETIME(3) | 시작 시각 |
-| `capacity` | INT | 총 인원 |
+| `capacity` | INT | 총 인원. CHECK 1~500 |
 | `reserved_count` | INT, 기본 0 | 예약된 인원 |
 | `created_at` | DATETIME(3) | 등록 시각 |
 
@@ -107,10 +105,11 @@ erDiagram
 | `customer_id` | BINARY(16), FK → `users.id` | 예약한 회원 |
 | `party_size` | INT | 예약 인원. CHECK 1~20 |
 | `status` | ENUM | `CONFIRMED`, `CANCELLED` |
+| `confirmed_flag` | TINYINT, NULL 가능, 생성 컬럼 | DB가 계산한다. `CONFIRMED`면 1, 아니면 NULL |
 | `created_at` | DATETIME(3) | 예약 시각 |
 | `cancelled_at` | DATETIME(3), NULL 가능 | 취소 시각 |
 
-- 중복 예약 방지 → 409 `RESERVATION_ALREADY_EXISTS`. 방법은 2번에서 정한다.
+- UNIQUE `(time_slot_id, customer_id, confirmed_flag)` → 409 `RESERVATION_ALREADY_EXISTS`
 
 ## 5. 이렇게 설계한 이유
 
